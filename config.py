@@ -1,11 +1,14 @@
 from pathlib import Path
 
+# Shared settings for all three notebooks
+
 SEED = 42
 DATA_DIR = Path("data")
+# Product selection (data_processing.ipynb)
 CATEGORIES = ["Electronics", "Home_and_Kitchen"]
-TOP_N_TOTAL = 20
-MIN_NEGATIVE_REVIEWS = 200
-NO_PAGE_ASINS = [
+TOP_N_TOTAL = 20  # products in total, split evenly across categories
+MIN_NEGATIVE_REVIEWS = 200  # each product needs at least this many 1-2 star reviews
+NO_PAGE_ASINS = [  # products with no Amazon page, skipped when picking
     "B01MTY7MSK",
     "B0BLVYRWTX",
     "B0BXM1MVWN",
@@ -13,23 +16,27 @@ NO_PAGE_ASINS = [
     "B09RNB69M1",
     "B0BS3SXB93",
 ]
+# First look at the data: a random sample of reviews per category
 SAMPLE_SIZE = 20_000
 SHUFFLE_BUFFER = 10_000
 DATASET_URL = "hf://datasets/McAuley-Lab/Amazon-Reviews-2023/raw"
 REVIEW_COLUMNS = ["rating", "title", "text", "asin", "parent_asin", "user_id", "timestamp", "helpful_vote", "verified_purchase"]
 
+# Summarizing (summarize_reviews.ipynb)
 REVIEWS_PER_SUMMARY = 100
-MAX_WORDS_PER_REVIEW = 200
+MAX_WORDS_PER_REVIEW = 200  # longer reviews are cut off
 MODEL_NAME = "Qwen/Qwen2.5-7B-Instruct"
 SUMMARY_INSTRUCTIONS = "Summarize what customers say about this product in one short paragraph."
-MAX_SUMMARY_LENGTH = 250
+MAX_SUMMARY_LENGTH = 250  # in tokens
 SUMMARIES_PATH = DATA_DIR / f"summaries_qwen_{REVIEWS_PER_SUMMARY}_ratio_live.parquet"
 
+# no_bad: only 4-5 star reviews; real_ratio: 1-2 star reviews at the product's real share
 REVIEW_MIXES = ["no_bad", "real_ratio"]
-SEEDS = [42, 43, 44]
+SEEDS = [42, 43, 44]  # each seed draws a different set of reviews
 SENTIMENT_MODEL = "nlptown/bert-base-multilingual-uncased-sentiment"
 SENTIMENT_PATH = DATA_DIR / f"sentiment_{REVIEWS_PER_SUMMARY}_ratio_live.parquet"
 
+# Amazon's own "Customers say" summaries, copied by hand
 AMAZON_SUMMARIES_PATH = DATA_DIR / "amazon_summaries.txt"
 AMAZON_SKIP_WORDS = ["", "NA", "N/A", "UNAVAILABLE", "NO SUMMARY"]
 AMAZON_SENTIMENT_PATH = DATA_DIR / "amazon_sentiment.parquet"

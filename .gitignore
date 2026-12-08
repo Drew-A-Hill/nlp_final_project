@@ -4,3 +4,8 @@ data/
 __pycache__/
 .DS_Store
 gpu/
+ran/
+*.sh
+*.log
+*_ran.ipynb
+*_batch.ipynb

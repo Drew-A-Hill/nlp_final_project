@@ -132,7 +132,7 @@ Cells A2 and B5 then compute the agreement numbers.
 | `complaints_final.csv` | the complaint list used everywhere else |
 | `judgments.parquet` | every judge answer (source, seed, mix, complaint, YES or NO) |
 
-`complaint_prevalence.parquet` is created by cell B3 and saved in `eval/`. It is not committed, so rerun B3 (GPU) to recreate it.
+`complaint_prevalence.parquet` is created by cell B3 and saved in `eval/`. 
 
 # Data
 

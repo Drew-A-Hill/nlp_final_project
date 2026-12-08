@@ -154,6 +154,7 @@ Cells A2 and B5 then compute the agreement numbers.
 - Seeds: `SEED = 42` for product selection, and `SEEDS = [42, 43, 44]` for the review sets. Decoding is greedy, so the seeds differ only in which reviews are sampled and in their order.
 - Models and judge always run in 4-bit, to match the saved summaries and judgments. Other GPUs or library versions may change a few answers slightly.
 - Settings you may want to change are all in `config.py` (number of reviews per summary, model, prompt, mixes, seeds, paths).
+- No model is trained, so there is no train/dev/test split. Settings were fixed, not tuned.
 
 # vLLM demo
 
